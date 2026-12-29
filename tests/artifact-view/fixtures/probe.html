@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Probe</title>
+<style>
+html,body{margin:0;height:3000px;font:16px sans-serif;background:#fff}
+.a{position:absolute;box-sizing:border-box;left:100px;width:200px;height:60px;font-size:18px}
+#clicker{top:40px}#copybtn{top:120px}#alertbtn{top:200px}
+#sel{top:280px;height:40px}#inp{top:360px;width:300px;height:40px}#para{position:absolute;left:100px;top:440px;margin:0}
+</style></head><body>
+<button class="a" id="clicker" onclick="note('CLICKED')">Click me</button>
+<button class="a" id="copybtn" onclick="navigator.clipboard.writeText('picked: B')">Copy choices</button>
+<button class="a" id="alertbtn" onclick="alert('hi');note('AFTERALERT')">Alert</button>
+<select class="a" id="sel" onchange="note('PICKED:'+this.value)"><option value="a">Alpha</option><option value="b">Beta</option><option value="c" disabled>Gamma</option></select>
+<input class="a" id="inp" oninput="note('VAL:'+this.value)">
+<p id="para">Hello selectable world</p>
+<script>
+// Every input event the page sees, in the capture phase, as one line in the title (newest last).
+var LOG = [], N = 0;
+function name(t) { return t && t.id ? t.id : t && t.nodeName ? t.nodeName.toLowerCase() : String(t); }
+function note(s) { LOG.push((++N) + ":" + s); if (LOG.length > 60) LOG.shift(); document.title = "P " + LOG.join(" "); }
+["pointerdown", "mousedown", "pointerup", "mouseup", "click", "dragstart", "dragend", "selectstart", "focus", "blur"].forEach(function (ty) {
+  window.addEventListener(ty, function (e) {
+    note(ty + "@" + name(e.target) + (e.clientX !== undefined ? "(" + Math.round(e.clientX) + "," + Math.round(e.clientY) + ")" : "")
+      + "[act=" + name(document.activeElement) + ",sel=" + String(getSelection()).length + ",dpr=" + devicePixelRatio + ",iw=" + innerWidth + "]");
+  }, true);
+});
+document.addEventListener("visibilitychange", function () { note("vis:" + document.visibilityState); });
+note("ready vis=" + document.visibilityState + " focus=" + document.hasFocus() + " dpr=" + devicePixelRatio + " iw=" + innerWidth);
+</script>
+</body></html>

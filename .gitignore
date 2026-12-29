@@ -1,0 +1,26 @@
+# written by install.sh on each machine
+home/mods/plan-review/install.json
+home/mods/prs/config.json
+support/agent-plan-review/node_modules/
+# written by Herdr and the mods while they run
+home/data/
+home/shared.json*
+home/view.json*
+home/seen.json*
+home/window.json*
+home/windows.json*
+home/space-groups.json*
+home/map-stats-*.json
+home/frame/
+home/telemetry/
+home/update-notes*
+home/herdr-app.sock
+home/*.error
+home/*.reset-*
+home/layouts/.state/
+home/layouts/*.error
+home/layouts/*.reset-*
+__pycache__/
+*.pyc
+*.bak
+.stage/

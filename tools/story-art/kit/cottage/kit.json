@@ -1,0 +1,1133 @@
+{
+ "archetype": "cottage",
+ "scale": 2,
+ "canvas": {
+  "w": 742,
+  "h": 508
+ },
+ "origin": {
+  "x": 304,
+  "y": 326
+ },
+ "order": [
+  "plot",
+  "fence.back",
+  "foundation",
+  "walls1",
+  "roof.far",
+  "walls2.back",
+  "roof.back",
+  "walls2",
+  "facade",
+  "porch",
+  "walls1.scaffold",
+  "walls2.scaffold",
+  "roof",
+  "roof.scaffold",
+  "chimney",
+  "chimney.scaffold",
+  "sign",
+  "fence"
+ ],
+ "sprites": {
+  "chimney-1": {
+   "file": "chimney-1.png",
+   "x": 388,
+   "y": 280,
+   "w": 188,
+   "h": 136,
+   "slot": "chimney",
+   "stage": 1,
+   "part": "main",
+   "layer": "chimney"
+  },
+  "chimney-2": {
+   "file": "chimney-2.png",
+   "x": 388,
+   "y": 226,
+   "w": 188,
+   "h": 190,
+   "slot": "chimney",
+   "stage": 2,
+   "part": "main",
+   "layer": "chimney"
+  },
+  "chimney-3": {
+   "file": "chimney-3.png",
+   "x": 388,
+   "y": 50,
+   "w": 350,
+   "h": 366,
+   "slot": "chimney",
+   "stage": 3,
+   "part": "main",
+   "layer": "chimney"
+  },
+  "chimney-ghost": {
+   "file": "chimney-ghost.png",
+   "x": 418,
+   "y": 50,
+   "w": 92,
+   "h": 312,
+   "slot": "chimney",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "chimney"
+  },
+  "chimney-scaffold": {
+   "file": "chimney-scaffold.png",
+   "x": 352,
+   "y": 118,
+   "w": 352,
+   "h": 310,
+   "slot": "chimney",
+   "stage": 0,
+   "part": "scaffold",
+   "layer": "chimney.scaffold"
+  },
+  "facade-1": {
+   "file": "facade-1.png",
+   "x": 78,
+   "y": 154,
+   "w": 508,
+   "h": 286,
+   "slot": "facade",
+   "stage": 1,
+   "part": "main",
+   "layer": "facade"
+  },
+  "facade-2": {
+   "file": "facade-2.png",
+   "x": 78,
+   "y": 154,
+   "w": 508,
+   "h": 286,
+   "slot": "facade",
+   "stage": 2,
+   "part": "main",
+   "layer": "facade"
+  },
+  "facade-3": {
+   "file": "facade-3.png",
+   "x": 66,
+   "y": 154,
+   "w": 520,
+   "h": 292,
+   "slot": "facade",
+   "stage": 3,
+   "part": "main",
+   "layer": "facade"
+  },
+  "facade-4": {
+   "file": "facade-4.png",
+   "x": 66,
+   "y": 154,
+   "w": 520,
+   "h": 292,
+   "slot": "facade",
+   "stage": 4,
+   "part": "main",
+   "layer": "facade"
+  },
+  "facade-ghost": {
+   "file": "facade-ghost.png",
+   "x": 168,
+   "y": 154,
+   "w": 236,
+   "h": 212,
+   "slot": "facade",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "facade"
+  },
+  "fence-1": {
+   "file": "fence-1.png",
+   "x": 4,
+   "y": 282,
+   "w": 648,
+   "h": 222,
+   "slot": "fence",
+   "stage": 1,
+   "part": "main",
+   "layer": "fence"
+  },
+  "fence-1-back": {
+   "file": "fence-1-back.png",
+   "x": 4,
+   "y": 150,
+   "w": 626,
+   "h": 208,
+   "slot": "fence",
+   "stage": 1,
+   "part": "back",
+   "layer": "fence.back"
+  },
+  "fence-2": {
+   "file": "fence-2.png",
+   "x": 4,
+   "y": 282,
+   "w": 648,
+   "h": 222,
+   "slot": "fence",
+   "stage": 2,
+   "part": "main",
+   "layer": "fence"
+  },
+  "fence-2-back": {
+   "file": "fence-2-back.png",
+   "x": 4,
+   "y": 150,
+   "w": 628,
+   "h": 208,
+   "slot": "fence",
+   "stage": 2,
+   "part": "back",
+   "layer": "fence.back"
+  },
+  "fence-3": {
+   "file": "fence-3.png",
+   "x": 4,
+   "y": 282,
+   "w": 648,
+   "h": 222,
+   "slot": "fence",
+   "stage": 3,
+   "part": "main",
+   "layer": "fence"
+  },
+  "fence-3-back": {
+   "file": "fence-3-back.png",
+   "x": 4,
+   "y": 150,
+   "w": 628,
+   "h": 208,
+   "slot": "fence",
+   "stage": 3,
+   "part": "back",
+   "layer": "fence.back"
+  },
+  "fence-4": {
+   "file": "fence-4.png",
+   "x": 4,
+   "y": 282,
+   "w": 648,
+   "h": 222,
+   "slot": "fence",
+   "stage": 4,
+   "part": "main",
+   "layer": "fence"
+  },
+  "fence-4-back": {
+   "file": "fence-4-back.png",
+   "x": 4,
+   "y": 150,
+   "w": 628,
+   "h": 208,
+   "slot": "fence",
+   "stage": 4,
+   "part": "back",
+   "layer": "fence.back"
+  },
+  "fence-ghost": {
+   "file": "fence-ghost.png",
+   "x": 34,
+   "y": 286,
+   "w": 540,
+   "h": 176,
+   "slot": "fence",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "fence"
+  },
+  "fence-ghost-back": {
+   "file": "fence-ghost-back.png",
+   "x": 34,
+   "y": 152,
+   "w": 540,
+   "h": 168,
+   "slot": "fence",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "fence.back"
+  },
+  "foundation-1": {
+   "file": "foundation-1.png",
+   "x": 142,
+   "y": 236,
+   "w": 300,
+   "h": 158,
+   "slot": "foundation",
+   "stage": 1,
+   "part": "main",
+   "layer": "foundation"
+  },
+  "foundation-2": {
+   "file": "foundation-2.png",
+   "x": 158,
+   "y": 228,
+   "w": 290,
+   "h": 172,
+   "slot": "foundation",
+   "stage": 2,
+   "part": "main",
+   "layer": "foundation"
+  },
+  "foundation-3": {
+   "file": "foundation-3.png",
+   "x": 134,
+   "y": 234,
+   "w": 336,
+   "h": 176,
+   "slot": "foundation",
+   "stage": 3,
+   "part": "main",
+   "layer": "foundation"
+  },
+  "foundation-4": {
+   "file": "foundation-4.png",
+   "x": 120,
+   "y": 232,
+   "w": 370,
+   "h": 186,
+   "slot": "foundation",
+   "stage": 4,
+   "part": "main",
+   "layer": "foundation"
+  },
+  "foundation-ghost": {
+   "file": "foundation-ghost.png",
+   "x": 170,
+   "y": 234,
+   "w": 268,
+   "h": 158,
+   "slot": "foundation",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "foundation"
+  },
+  "plot-1": {
+   "file": "plot-1.png",
+   "x": 22,
+   "y": 186,
+   "w": 564,
+   "h": 294,
+   "slot": "plot",
+   "stage": 1,
+   "part": "main",
+   "layer": "plot"
+  },
+  "porch-1": {
+   "file": "porch-1.png",
+   "x": 100,
+   "y": 290,
+   "w": 210,
+   "h": 100,
+   "slot": "porch",
+   "stage": 1,
+   "part": "main",
+   "layer": "porch"
+  },
+  "porch-2": {
+   "file": "porch-2.png",
+   "x": 168,
+   "y": 316,
+   "w": 142,
+   "h": 78,
+   "slot": "porch",
+   "stage": 2,
+   "part": "main",
+   "layer": "porch"
+  },
+  "porch-3": {
+   "file": "porch-3.png",
+   "x": 148,
+   "y": 316,
+   "w": 162,
+   "h": 86,
+   "slot": "porch",
+   "stage": 3,
+   "part": "main",
+   "layer": "porch"
+  },
+  "porch-4": {
+   "file": "porch-4.png",
+   "x": 120,
+   "y": 316,
+   "w": 210,
+   "h": 140,
+   "slot": "porch",
+   "stage": 4,
+   "part": "main",
+   "layer": "porch"
+  },
+  "porch-ghost": {
+   "file": "porch-ghost.png",
+   "x": 150,
+   "y": 316,
+   "w": 126,
+   "h": 86,
+   "slot": "porch",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "porch"
+  },
+  "roof-1": {
+   "file": "roof-1.png",
+   "x": 168,
+   "y": 100,
+   "w": 470,
+   "h": 300,
+   "slot": "roof",
+   "stage": 1,
+   "part": "main",
+   "layer": "roof"
+  },
+  "roof-1-back": {
+   "file": "roof-1-back.png",
+   "x": 184,
+   "y": 24,
+   "w": 442,
+   "h": 356,
+   "slot": "roof",
+   "stage": 1,
+   "part": "back",
+   "layer": "roof.back"
+  },
+  "roof-1-far": {
+   "file": "roof-1-far.png",
+   "x": 146,
+   "y": 16,
+   "w": 434,
+   "h": 314,
+   "slot": "roof",
+   "stage": 1,
+   "part": "far",
+   "layer": "roof.far"
+  },
+  "roof-2": {
+   "file": "roof-2.png",
+   "x": 162,
+   "y": 100,
+   "w": 476,
+   "h": 300,
+   "slot": "roof",
+   "stage": 2,
+   "part": "main",
+   "layer": "roof"
+  },
+  "roof-2-back": {
+   "file": "roof-2-back.png",
+   "x": 180,
+   "y": 24,
+   "w": 446,
+   "h": 356,
+   "slot": "roof",
+   "stage": 2,
+   "part": "back",
+   "layer": "roof.back"
+  },
+  "roof-2-far": {
+   "file": "roof-2-far.png",
+   "x": 146,
+   "y": 16,
+   "w": 440,
+   "h": 316,
+   "slot": "roof",
+   "stage": 2,
+   "part": "far",
+   "layer": "roof.far"
+  },
+  "roof-3": {
+   "file": "roof-3.png",
+   "x": 160,
+   "y": 100,
+   "w": 478,
+   "h": 300,
+   "slot": "roof",
+   "stage": 3,
+   "part": "main",
+   "layer": "roof"
+  },
+  "roof-3-back": {
+   "file": "roof-3-back.png",
+   "x": 180,
+   "y": 24,
+   "w": 446,
+   "h": 356,
+   "slot": "roof",
+   "stage": 3,
+   "part": "back",
+   "layer": "roof.back"
+  },
+  "roof-3-far": {
+   "file": "roof-3-far.png",
+   "x": 146,
+   "y": 16,
+   "w": 440,
+   "h": 316,
+   "slot": "roof",
+   "stage": 3,
+   "part": "far",
+   "layer": "roof.far"
+  },
+  "roof-4": {
+   "file": "roof-4.png",
+   "x": 160,
+   "y": 100,
+   "w": 478,
+   "h": 300,
+   "slot": "roof",
+   "stage": 4,
+   "part": "main",
+   "layer": "roof"
+  },
+  "roof-4-back": {
+   "file": "roof-4-back.png",
+   "x": 180,
+   "y": 24,
+   "w": 446,
+   "h": 356,
+   "slot": "roof",
+   "stage": 4,
+   "part": "back",
+   "layer": "roof.back"
+  },
+  "roof-4-far": {
+   "file": "roof-4-far.png",
+   "x": 146,
+   "y": 16,
+   "w": 440,
+   "h": 316,
+   "slot": "roof",
+   "stage": 4,
+   "part": "far",
+   "layer": "roof.far"
+  },
+  "roof-5": {
+   "file": "roof-5.png",
+   "x": 160,
+   "y": 88,
+   "w": 488,
+   "h": 312,
+   "slot": "roof",
+   "stage": 5,
+   "part": "main",
+   "layer": "roof"
+  },
+  "roof-5-back": {
+   "file": "roof-5-back.png",
+   "x": 180,
+   "y": 14,
+   "w": 456,
+   "h": 366,
+   "slot": "roof",
+   "stage": 5,
+   "part": "back",
+   "layer": "roof.back"
+  },
+  "roof-5-far": {
+   "file": "roof-5-far.png",
+   "x": 146,
+   "y": 4,
+   "w": 440,
+   "h": 328,
+   "slot": "roof",
+   "stage": 5,
+   "part": "far",
+   "layer": "roof.far"
+  },
+  "roof-ghost": {
+   "file": "roof-ghost.png",
+   "x": 160,
+   "y": 88,
+   "w": 302,
+   "h": 178,
+   "slot": "roof",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "roof"
+  },
+  "roof-ghost-back": {
+   "file": "roof-ghost-back.png",
+   "x": 180,
+   "y": 14,
+   "w": 266,
+   "h": 192,
+   "slot": "roof",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "roof.back"
+  },
+  "roof-ghost-far": {
+   "file": "roof-ghost-far.png",
+   "x": 146,
+   "y": 4,
+   "w": 292,
+   "h": 186,
+   "slot": "roof",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "roof.far"
+  },
+  "roof-scaffold": {
+   "file": "roof-scaffold.png",
+   "x": 32,
+   "y": 162,
+   "w": 512,
+   "h": 320,
+   "slot": "roof",
+   "stage": 0,
+   "part": "scaffold",
+   "layer": "roof.scaffold"
+  },
+  "sign-1": {
+   "file": "sign-1.png",
+   "x": 56,
+   "y": 296,
+   "w": 200,
+   "h": 128,
+   "slot": "sign",
+   "stage": 1,
+   "part": "main",
+   "layer": "sign"
+  },
+  "sign-2": {
+   "file": "sign-2.png",
+   "x": 78,
+   "y": 296,
+   "w": 204,
+   "h": 136,
+   "slot": "sign",
+   "stage": 2,
+   "part": "main",
+   "layer": "sign"
+  },
+  "sign-ghost": {
+   "file": "sign-ghost.png",
+   "x": 154,
+   "y": 296,
+   "w": 40,
+   "h": 70,
+   "slot": "sign",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "sign"
+  },
+  "walls1-1": {
+   "file": "walls1-1.png",
+   "x": 116,
+   "y": 230,
+   "w": 380,
+   "h": 192,
+   "slot": "walls1",
+   "stage": 1,
+   "part": "main",
+   "layer": "walls1"
+  },
+  "walls1-2": {
+   "file": "walls1-2.png",
+   "x": 68,
+   "y": 176,
+   "w": 474,
+   "h": 268,
+   "slot": "walls1",
+   "stage": 2,
+   "part": "main",
+   "layer": "walls1"
+  },
+  "walls1-3": {
+   "file": "walls1-3.png",
+   "x": 70,
+   "y": 176,
+   "w": 472,
+   "h": 268,
+   "slot": "walls1",
+   "stage": 3,
+   "part": "main",
+   "layer": "walls1"
+  },
+  "walls1-4": {
+   "file": "walls1-4.png",
+   "x": 70,
+   "y": 176,
+   "w": 472,
+   "h": 268,
+   "slot": "walls1",
+   "stage": 4,
+   "part": "main",
+   "layer": "walls1"
+  },
+  "walls1-5": {
+   "file": "walls1-5.png",
+   "x": 62,
+   "y": 176,
+   "w": 480,
+   "h": 268,
+   "slot": "walls1",
+   "stage": 5,
+   "part": "main",
+   "layer": "walls1"
+  },
+  "walls1-6": {
+   "file": "walls1-6.png",
+   "x": 70,
+   "y": 176,
+   "w": 472,
+   "h": 268,
+   "slot": "walls1",
+   "stage": 6,
+   "part": "main",
+   "layer": "walls1"
+  },
+  "walls1-ghost": {
+   "file": "walls1-ghost.png",
+   "x": 178,
+   "y": 176,
+   "w": 254,
+   "h": 190,
+   "slot": "walls1",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "walls1"
+  },
+  "walls1-scaffold": {
+   "file": "walls1-scaffold.png",
+   "x": 40,
+   "y": 238,
+   "w": 474,
+   "h": 220,
+   "slot": "walls1",
+   "stage": 0,
+   "part": "scaffold",
+   "layer": "walls1.scaffold"
+  },
+  "walls2-1": {
+   "file": "walls2-1.png",
+   "x": 172,
+   "y": 218,
+   "w": 346,
+   "h": 170,
+   "slot": "walls2",
+   "stage": 1,
+   "part": "main",
+   "layer": "walls2"
+  },
+  "walls2-1-back": {
+   "file": "walls2-1-back.png",
+   "x": 178,
+   "y": 168,
+   "w": 328,
+   "h": 206,
+   "slot": "walls2",
+   "stage": 1,
+   "part": "back",
+   "layer": "walls2.back"
+  },
+  "walls2-2": {
+   "file": "walls2-2.png",
+   "x": 170,
+   "y": 168,
+   "w": 396,
+   "h": 222,
+   "slot": "walls2",
+   "stage": 2,
+   "part": "main",
+   "layer": "walls2"
+  },
+  "walls2-2-back": {
+   "file": "walls2-2-back.png",
+   "x": 176,
+   "y": 114,
+   "w": 378,
+   "h": 262,
+   "slot": "walls2",
+   "stage": 2,
+   "part": "back",
+   "layer": "walls2.back"
+  },
+  "walls2-3": {
+   "file": "walls2-3.png",
+   "x": 170,
+   "y": 168,
+   "w": 396,
+   "h": 222,
+   "slot": "walls2",
+   "stage": 3,
+   "part": "main",
+   "layer": "walls2"
+  },
+  "walls2-3-back": {
+   "file": "walls2-3-back.png",
+   "x": 176,
+   "y": 114,
+   "w": 378,
+   "h": 262,
+   "slot": "walls2",
+   "stage": 3,
+   "part": "back",
+   "layer": "walls2.back"
+  },
+  "walls2-4": {
+   "file": "walls2-4.png",
+   "x": 170,
+   "y": 168,
+   "w": 396,
+   "h": 222,
+   "slot": "walls2",
+   "stage": 4,
+   "part": "main",
+   "layer": "walls2"
+  },
+  "walls2-4-back": {
+   "file": "walls2-4-back.png",
+   "x": 176,
+   "y": 114,
+   "w": 378,
+   "h": 262,
+   "slot": "walls2",
+   "stage": 4,
+   "part": "back",
+   "layer": "walls2.back"
+  },
+  "walls2-5": {
+   "file": "walls2-5.png",
+   "x": 170,
+   "y": 108,
+   "w": 442,
+   "h": 282,
+   "slot": "walls2",
+   "stage": 5,
+   "part": "main",
+   "layer": "walls2"
+  },
+  "walls2-5-back": {
+   "file": "walls2-5-back.png",
+   "x": 178,
+   "y": 34,
+   "w": 386,
+   "h": 342,
+   "slot": "walls2",
+   "stage": 5,
+   "part": "back",
+   "layer": "walls2.back"
+  },
+  "walls2-ghost": {
+   "file": "walls2-ghost.png",
+   "x": 170,
+   "y": 108,
+   "w": 268,
+   "h": 198,
+   "slot": "walls2",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "walls2"
+  },
+  "walls2-ghost-back": {
+   "file": "walls2-ghost-back.png",
+   "x": 178,
+   "y": 34,
+   "w": 206,
+   "h": 190,
+   "slot": "walls2",
+   "stage": 0,
+   "part": "ghost",
+   "layer": "walls2.back"
+  },
+  "walls2-scaffold": {
+   "file": "walls2-scaffold.png",
+   "x": 40,
+   "y": 190,
+   "w": 482,
+   "h": 268,
+   "slot": "walls2",
+   "stage": 0,
+   "part": "scaffold",
+   "layer": "walls2.scaffold"
+  }
+ },
+ "slots": {
+  "plot": {
+   "kind": "always there",
+   "stages": 1,
+   "order": 0,
+   "layers": {
+    "plot": 0
+   },
+   "support": null,
+   "support_also": [],
+   "ghost": null,
+   "scaffold": null,
+   "builder": [
+    146,
+    331
+   ],
+   "builder_after": "roof.scaffold",
+   "label": [
+    302,
+    174
+   ],
+   "builder_face": "dr"
+  },
+  "foundation": {
+   "kind": "data/storage",
+   "stages": 4,
+   "order": 2,
+   "layers": {
+    "foundation": 2
+   },
+   "support": "plot",
+   "support_also": [],
+   "ghost": "foundation-ghost",
+   "scaffold": null,
+   "builder": [
+    166,
+    326
+   ],
+   "builder_after": "walls1",
+   "label": [
+    304,
+    220
+   ],
+   "builder_face": "dr"
+  },
+  "walls1": {
+   "kind": "core logic",
+   "stages": 6,
+   "order": 3,
+   "layers": {
+    "walls1": 3,
+    "walls1.scaffold": 10
+   },
+   "support": "foundation",
+   "support_also": [],
+   "ghost": "walls1-ghost",
+   "scaffold": "walls1-scaffold",
+   "builder": [
+    187,
+    280
+   ],
+   "builder_after": "walls1.scaffold",
+   "label": [
+    304,
+    164
+   ],
+   "builder_face": "dr"
+  },
+  "walls2": {
+   "kind": "core logic",
+   "stages": 5,
+   "order": 7,
+   "layers": {
+    "walls2.back": 5,
+    "walls2": 7,
+    "walls2.scaffold": 11
+   },
+   "support": "walls1",
+   "support_also": [],
+   "ghost": "walls2-ghost",
+   "scaffold": "walls2-scaffold",
+   "builder": [
+    187,
+    244
+   ],
+   "builder_after": "walls2.scaffold",
+   "label": [
+    390,
+    96
+   ],
+   "builder_face": "dr"
+  },
+  "facade": {
+   "kind": "UI",
+   "stages": 4,
+   "order": 8,
+   "layers": {
+    "facade": 8
+   },
+   "support": "walls1",
+   "support_also": [
+    "walls2"
+   ],
+   "ghost": "facade-ghost",
+   "scaffold": null,
+   "builder": [
+    275,
+    378
+   ],
+   "builder_after": "porch",
+   "label": [
+    324,
+    142
+   ],
+   "builder_face": "dr"
+  },
+  "porch": {
+   "kind": "API/integrations",
+   "stages": 4,
+   "order": 9,
+   "layers": {
+    "porch": 9
+   },
+   "support": "plot",
+   "support_also": [],
+   "ghost": "porch-ghost",
+   "scaffold": null,
+   "builder": [
+    241,
+    384
+   ],
+   "builder_after": "porch",
+   "label": [
+    224,
+    304
+   ],
+   "builder_face": "dl"
+  },
+  "chimney": {
+   "kind": "config/tooling",
+   "stages": 3,
+   "order": 14,
+   "layers": {
+    "chimney": 14,
+    "chimney.scaffold": 15
+   },
+   "support": "foundation",
+   "support_also": [],
+   "ghost": "chimney-ghost",
+   "scaffold": "chimney-scaffold",
+   "builder": [
+    467,
+    233
+   ],
+   "builder_after": "chimney.scaffold",
+   "label": [
+    562,
+    38
+   ],
+   "builder_face": "dr"
+  },
+  "roof": {
+   "kind": "commits (milestone)",
+   "stages": 5,
+   "order": 12,
+   "layers": {
+    "roof.far": 4,
+    "roof.back": 6,
+    "roof": 12,
+    "roof.scaffold": 13
+   },
+   "support": "walls2",
+   "support_also": [],
+   "ghost": "roof-ghost",
+   "scaffold": "roof-scaffold",
+   "builder": [
+    204,
+    212
+   ],
+   "builder_after": "roof.scaffold",
+   "label": [
+    402,
+    76
+   ],
+   "builder_face": "dr"
+  },
+  "fence": {
+   "kind": "tests",
+   "stages": 4,
+   "order": 17,
+   "layers": {
+    "fence.back": 1,
+    "fence": 17
+   },
+   "support": "plot",
+   "support_also": [],
+   "ghost": "fence-ghost",
+   "scaffold": null,
+   "builder": [
+    239,
+    413
+   ],
+   "builder_after": "plot",
+   "label": [
+    326,
+    270
+   ],
+   "builder_face": "dr"
+  },
+  "sign": {
+   "kind": "docs",
+   "stages": 2,
+   "order": 16,
+   "layers": {
+    "sign": 16
+   },
+   "support": "plot",
+   "support_also": [],
+   "ghost": "sign-ghost",
+   "scaffold": null,
+   "builder": [
+    138,
+    360
+   ],
+   "builder_after": "sign",
+   "label": [
+    178,
+    284
+   ],
+   "builder_face": "dr"
+  }
+ },
+ "rules": "Draw `order` back to front. For a layer <slot>: stage 0 -> <slot>-ghost, stage k -> <slot>-k. For a layer <slot>.<part> (back, far) the same names with -<part>. For <slot>.scaffold: <slot>-scaffold while the slot is in work (or something above stands on it unbuilt). Each sprite is drawn at (x, y) in a canvas of canvas.w x canvas.h. The builder (feet anchor) stands at slots[s].builder and is drawn right after layer slots[s].builder_after.",
+ "builder_check": {
+  "plot": {
+   "wrong_order_px": 5,
+   "body_voxels_hit": 0,
+   "supported": true
+  },
+  "foundation": {
+   "wrong_order_px": 16,
+   "body_voxels_hit": 0,
+   "supported": true
+  },
+  "walls1": {
+   "wrong_order_px": 73,
+   "body_voxels_hit": 0,
+   "supported": true
+  },
+  "walls2": {
+   "wrong_order_px": 20,
+   "body_voxels_hit": 0,
+   "supported": true
+  },
+  "facade": {
+   "wrong_order_px": 0,
+   "body_voxels_hit": 0,
+   "supported": true
+  },
+  "porch": {
+   "wrong_order_px": 21,
+   "body_voxels_hit": 0,
+   "supported": true
+  },
+  "chimney": {
+   "wrong_order_px": 0,
+   "body_voxels_hit": 0,
+   "supported": true
+  },
+  "roof": {
+   "wrong_order_px": 12,
+   "body_voxels_hit": 0,
+   "supported": true
+  },
+  "fence": {
+   "wrong_order_px": 0,
+   "body_voxels_hit": 0,
+   "supported": true
+  },
+  "sign": {
+   "wrong_order_px": 0,
+   "body_voxels_hit": 0,
+   "supported": true
+  }
+ }
+}

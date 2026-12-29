@@ -1,0 +1,145 @@
+#!/usr/bin/env bash
+# Colours of Claude in Herdr panes (this Herdr setup), per tab.
+#
+#   herdr-agent-colors resolve [terminal]       scheme for a terminal: its tab's choice, else Settings
+#   herdr-agent-colors osc <scheme>             the OSC 10/11/12 escape codes for a scheme
+#   herdr-agent-colors apply <terminal> [scheme]  recolour an agent running there, live
+#   herdr-agent-colors set-tab <tab> <scheme|default>  remember a tab's colours and apply them live
+#   herdr-agent-colors apply-all                 recolour every running agent (after a default change)
+#   herdr-agent-colors tab-bgs                   JSON {default: bg, <tab>: bg} for the tab bar
+#   herdr-agent-colors palettes                  JSON {home, default, schemes: {name: {label, bg, fg, accent, mid, dim}},
+#                                                tabs: {<tab>: name}} for the Next steps panel
+#   herdr-agent-colors get-tab <tab>             the tab's own choice ("default" when none)
+#   herdr-agent-colors list                      scheme names, one per line: name<TAB>label<TAB>bg<TAB>fg
+#   herdr-agent-colors statusline               (stdin: Claude's statusline JSON) model, folder and plan
+#                                               limits in the colours of $HC_TERMINAL_ID's scheme
+#
+# Schemes: red-honey (default), ember, green (Matrix green), daylight (light, for bright sun;
+# Claude also starts in its light theme there). Settings > Look > Agent colours picks the default;
+# older names are mapped: red -> red-honey, sunset-1 -> ember, sunset-4 -> red-honey.
+# Tab choices: $HOME_DIR/data/agent-colors/tabs.json  { "<tab id>": "<scheme>" }.
+set -u
+# The repository, found from this script's own path (also through the link in ~/.local/bin).
+self=$0
+while [ -L "$self" ]; do
+  d=$(cd "$(dirname "$self")" && pwd); l=$(readlink "$self")
+  case $l in /*) self=$l ;; *) self=$d/$l ;; esac
+done
+REPO=$(cd "$(dirname "$self")/../.." && pwd)
+PATH="${PATH:-/usr/bin:/bin}:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin"
+export PATH
+HOME_DIR="${HERDR_COLORS_HOME:-$REPO/home}"
+SETTINGS="$HOME_DIR/settings.json"
+TABS="$HOME_DIR/data/agent-colors/tabs.json"
+DEFAULT_SCHEME="${HERDR_COLORS_DEFAULT:-red-honey}"
+
+# name | label | bg | fg | cursor/accent | mid | dim
+SCHEMES='red-honey|Red Honey|#150409|#f3c07c|#e8834f|#f6cd8f|#9c5f48
+ember|Ember|#1a0605|#ffb070|#ff8c42|#ffb070|#b0643c
+green|Matrix green|#001200|#2bff55|#39ff6a|#41ff41|#3c8c3c
+daylight|Daylight|#fbf7f1|#050c1f|#072a80|#071541|#2a3654'
+
+# Older names (tab choices and settings saved before the scheme set was trimmed).
+alias() { case "$1" in red) echo red-honey ;; sunset-1) echo ember ;; sunset-4) echo red-honey ;; *) echo "$1" ;; esac; }
+
+scheme_line() { printf '%s\n' "$SCHEMES" | awk -F'|' -v n="$1" '$1==n{print; exit}'; }
+field() { scheme_line "$1" | cut -d'|' -f"$2"; }
+valid() { [ -n "$(scheme_line "$1")" ]; }
+
+tab_of() { # terminal -> tab id (herdr.tab label)
+  [ -n "${1:-}" ] || return 0
+  hc get "$1" --json 2>/dev/null | jq -r '.labels["herdr.tab"] // empty' 2>/dev/null
+}
+
+get_tab() {
+  [ -n "${1:-}" ] && [ -r "$TABS" ] && jq -r --arg t "$1" '.[$t] // empty' "$TABS" 2>/dev/null
+}
+
+settings_scheme() {
+  local s=""
+  [ -r "$SETTINGS" ] && s=$(jq -r '[.layouts // {} | .[] | .agent_colors? // empty] | first // empty' "$SETTINGS" 2>/dev/null)
+  s=$(alias "$s"); valid "$s" && echo "$s" || echo "$DEFAULT_SCHEME"
+}
+
+resolve() {
+  local s="${HERDR_COLORS:-}"
+  if [ -z "$s" ]; then s=$(get_tab "$(tab_of "${1:-}")"); fi
+  s=$(alias "$s")
+  valid "$s" 2>/dev/null || s=$(settings_scheme)
+  valid "$s" || s="$DEFAULT_SCHEME"
+  echo "$s"
+}
+
+osc() { printf '\033]10;%s\007\033]11;%s\007\033]12;%s\007' "$(field "$1" 4)" "$(field "$1" 3)" "$(field "$1" 5)"; }
+
+# The tty of an agent in a terminal (uses /proc: live recolouring is Linux only): Claude in its foreground, else nothing.
+agent_tty() {
+  local pid argv tty
+  pid=$(hc get "$1" --json 2>/dev/null | jq -r '.foreground.pid // empty')
+  argv=$(hc get "$1" --json 2>/dev/null | jq -r '.foreground.argv | join(" ")' 2>/dev/null)
+  [ -n "$pid" ] || return 0
+  case "$argv" in *claude*) ;; *) return 0 ;; esac
+  tty=$(readlink "/proc/$pid/fd/1" 2>/dev/null)
+  case "$tty" in /dev/pts/*) [ -w "$tty" ] && echo "$tty" ;; esac
+}
+
+apply() {
+  local t="$1" s="${2:-}" tty
+  [ -n "$s" ] || s=$(resolve "$t")
+  tty=$(agent_tty "$t")
+  [ -n "$tty" ] || return 0
+  osc "$s" > "$tty"
+}
+
+set_tab() {
+  local tab="$1" s="$2" tmp
+  mkdir -p "$(dirname "$TABS")"
+  [ -s "$TABS" ] || echo '{}' > "$TABS"
+  tmp=$(mktemp "$TABS.XXXXXX") || return 1
+  if [ "$s" = default ]; then jq --arg t "$tab" 'del(.[$t])' "$TABS" > "$tmp"
+  else valid "$s" || { rm -f "$tmp"; echo "unknown scheme: $s" >&2; return 2; }; jq --arg t "$tab" --arg s "$s" '.[$t]=$s' "$TABS" > "$tmp"; fi
+  mv "$tmp" "$TABS"
+  # Every terminal in that tab, recoloured now (hc ls carries no labels: ask each one its tab).
+  hc ls --json 2>/dev/null | jq -r '(if type=="array" then . else .terminals end)[].address' |
+    while read -r term; do [ "$(tab_of "$term")" = "$tab" ] && apply "$term"; done
+  return 0
+}
+
+statusline() {
+  local s input line model dir
+  input=$(cat)
+  s=$(resolve "${HC_TERMINAL_ID:-}")
+  rgb() { local h="${1#\#}"; printf '%d;%d;%d' "0x${h:0:2}" "0x${h:2:2}" "0x${h:4:2}"; }
+  # herdr-kit's status line prints the plan limits and saves them for Herdr's usage bar.
+  line=$(printf '%s' "$input" | HERDR_APP_HOME="$HOME_DIR" sh "$REPO/support/herdr-kit/claude/statusline-herdr.sh")
+  model=$(printf '%s' "$input" | jq -r '.model.display_name // empty' 2>/dev/null)
+  dir=$(printf '%s' "$input" | jq -r '.workspace.current_dir // .cwd // empty' 2>/dev/null)
+  printf '\033[38;2;%sm%s\033[0m  \033[38;2;%sm%s\033[0m  \033[38;2;%sm%s\033[0m\n' \
+    "$(rgb "$(field "$s" 5)")" "$model" "$(rgb "$(field "$s" 6)")" "${dir##*/}" "$(rgb "$(field "$s" 7)")" "$line"
+}
+
+case "${1:-}" in
+  resolve) resolve "${2:-}" ;;
+  osc) valid "${2:-}" && osc "$2" ;;
+  apply) apply "${2:?terminal}" "${3:-}" ;;
+  set-tab) set_tab "${2:?tab}" "${3:?scheme}" ;;
+  get-tab) s=$(get_tab "${2:?tab}"); echo "${s:-default}" ;;
+  apply-all) hc ls --json 2>/dev/null | jq -r '(if type=="array" then . else .terminals end)[].address' | while read -r t; do apply "$t"; done ;;
+  tab-bgs) # {"default": bg, "<tab>": bg, ...}: what the tab bar paints the selected agent tab with
+    d=$(field "$(settings_scheme)" 3)
+    { [ -r "$TABS" ] && cat "$TABS" || echo '{}'; } | jq -c --arg d "$d" --arg schemes "$SCHEMES" '
+      ($schemes | split("\n") | map(split("|")) | map({(.[0]): .[2]}) | add) as $bg
+      | with_entries(.value |= ($bg[.] // ($bg[{"red":"red-honey","sunset-1":"ember","sunset-4":"red-honey"}[.] // ""] // null)))
+      | with_entries(select(.value != null)) + {default: $d}' ;;
+  palettes) # every scheme in full, each tab's own choice and the default: the Next steps panel wears
+    # the colours of the session it shows. A broken tabs file counts as no choices.
+    d=$(settings_scheme)
+    { [ -r "$TABS" ] && jq -c 'if type=="object" then . else {} end' "$TABS" 2>/dev/null || echo '{}'; } | jq -c --arg d "$d" --arg home "$HOME_DIR" --arg schemes "$SCHEMES" '
+      ($schemes | split("\n") | map(split("|")) | map({(.[0]): {label: .[1], bg: .[2], fg: .[3], accent: .[4], mid: .[5], dim: .[6]}}) | add) as $s
+      | {"red":"red-honey","sunset-1":"ember","sunset-4":"red-honey"} as $alias
+      | {home: $home, default: $d, schemes: $s,
+         tabs: (with_entries(select(.value | type == "string") | .value |= ($alias[.] // .)) | with_entries(select($s[.value] != null)))}' ;;
+  list) printf '%s\n' "$SCHEMES" | awk -F'|' '{print $1"\t"$2"\t"$3"\t"$4}' ;;
+  statusline) statusline ;;
+  *) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac

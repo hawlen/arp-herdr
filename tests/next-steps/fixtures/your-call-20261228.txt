@@ -1,0 +1,8 @@
+I was waiting for your answer: the new closed card is built and tested on `feat/new-card` (`0000000`), not live, and going live still needs your go.
+
+Since then main has moved 15 commits (the search card and others). The branch still merges into it without conflicts, but the test runs I reported were against the older main, so I will rerun both suites on the merged result before anything goes live.
+
+Your call is the same as before:
+1. **Go live now:** rerun the tests, backup, merge, app restart, then you press Ctrl+F5.
+2. **Page only:** rerun the tests and merge without a restart; the new totals appear after the next restart.
+3. **Wait:** it stays on the branch.

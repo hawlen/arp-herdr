@@ -1,0 +1,18 @@
+{"type": "user", "timestamp": "2026-12-29T00:00:01.000Z", "message": {"role": "user", "content": "First real prompt."}, "origin": {"kind": "human"}, "promptSource": "typed"}
+{"type": "user", "timestamp": "2026-12-29T00:00:02.000Z", "message": {"role": "user", "content": [{"type": "tool_result", "content": "ok"}]}}
+{"type": "user", "timestamp": "2026-12-29T00:00:02.000Z", "message": {"role": "user", "content": "Stop hook feedback:\nBefore you stop"}}
+{"type": "user", "timestamp": "2026-12-29T00:00:02.000Z", "message": {"role": "user", "content": "<task-notification>\n<task-id>x</task-id>"}, "origin": {"kind": "task-notification"}}
+{"type": "user", "timestamp": "2026-12-29T00:00:02.000Z", "message": {"role": "user", "content": "[Image: original 10x10]"}, "isMeta": true}
+{"type": "user", "timestamp": "2026-12-29T00:00:02.000Z", "message": {"role": "user", "content": "A sidechain prompt"}, "isSidechain": true}
+{"type": "user", "timestamp": "2026-12-29T00:00:02.000Z", "message": {"role": "user", "content": "This session is being continued from a previous conversation"}}
+{"type": "user", "timestamp": "2026-12-29T00:00:02.000Z", "message": {"role": "user", "content": "[Request interrupted by user]"}}
+{"type": "user", "timestamp": "2026-12-29T00:00:02.000Z", "message": {"role": "user", "content": "Caveat: the messages below"}}
+{"type": "user", "timestamp": "2026-12-29T00:00:02.000Z", "message": {"role": "user", "content": "Report your current plan for the Herdr Progress tab: run herdr-next plan"}}
+{"type": "user", "timestamp": "2026-12-29T00:00:02.000Z", "message": {"role": "user", "content": "This session was stopped (the machine closed it) and has just been resumed. If you were in the middle of something, check."}}
+{"type": "user", "timestamp": "2026-12-29T00:00:03.000Z", "message": {"role": "user", "content": [{"type": "text", "text": "[Image #1] look at this"}, {"type": "image", "source": {}}]}, "origin": {"kind": "human"}}
+{"type": "attachment", "timestamp": "2026-12-29T00:00:04.000Z", "attachment": {"type": "queued_command", "commandMode": "prompt", "origin": {"kind": "human"}, "prompt": "Typed while it worked"}}
+{"type": "attachment", "timestamp": "2026-12-29T00:00:05.000Z", "attachment": {"type": "queued_command", "commandMode": "task-notification", "origin": {"kind": "task-notification"}, "prompt": "<task-notification>"}}
+{"type": "attachment", "timestamp": "2026-12-29T00:00:05.000Z", "attachment": {"type": "queued_command", "commandMode": "prompt", "origin": {"kind": "peer"}, "prompt": "from another", "isMeta": true}}
+{"type": "assistant", "timestamp": "2026-12-29T00:00:06.000Z", "message": {"content": [{"type": "text", "text": "user"}]}}
+not json "user"
+{"type": "user", "timestamp": "2026-12-29T00:00:07.000Z", "message": {"role": "user", "content": "Go"}}

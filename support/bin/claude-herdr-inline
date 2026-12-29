@@ -1,0 +1,32 @@
+#!/bin/sh
+# Claude Code inside Herdr panes (install.sh adds a `claude` shell function that calls this there).
+# Finds this repository from the script's own path (also through the link in ~/.local/bin).
+self=$0
+while [ -L "$self" ]; do
+  d=$(cd "$(dirname "$self")" && pwd); l=$(readlink "$self")
+  case $l in /*) self=$l ;; *) self=$d/$l ;; esac
+done
+REPO=$(cd "$(dirname "$self")/../.." && pwd)
+# Herdr starts jobs with a short PATH: add the usual places (a PATH that has them keeps its own).
+PATH="${PATH:-/usr/bin:/bin}:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin"
+export PATH
+# - the classic (inline) renderer, so the conversation lives in the terminal's scrollback and
+#   Herdr's draggable pane scrollbar shows it. Outside Herdr nothing changes.
+# - colours per tab (right-click a tab > Agent colours), else Settings > Look > Agent colours;
+#   all of it in herdr-agent-colors. HERDR_COLORS=<scheme> overrides.
+CLAUDE=$(command -v claude) || { echo "claude-herdr-inline: claude not found in PATH" >&2; exit 127; }
+COLORS="$REPO/support/bin/herdr-agent-colors"
+if command -v jq >/dev/null 2>&1; then
+  scheme=$("$COLORS" resolve "${HC_TERMINAL_ID:-}" 2>/dev/null)
+  [ -t 1 ] && [ -n "$scheme" ] && "$COLORS" osc "$scheme"
+  # Daylight is a light background: Claude's own colours need its light theme there.
+  theme=""
+  [ "$scheme" = daylight ] && theme=',"theme":"light"'
+  # A status line of your own stays. Without one, this one also feeds Herdr's usage bar.
+  status=""
+  if ! grep -q '"statusLine"' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" 2>/dev/null; then
+    status=",\"statusLine\":{\"type\":\"command\",\"command\":\"'$COLORS' statusline\"}"
+  fi
+  exec "$CLAUDE" --settings "{\"tui\":\"default\"$theme$status}" "$@"
+fi
+exec "$CLAUDE" --settings '{"tui":"default"}' "$@"

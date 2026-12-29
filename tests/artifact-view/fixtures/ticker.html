@@ -1,0 +1,7 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ticker</title>
+<style>html,body{margin:0;font:48px sans-serif;background:#fff}#t{position:absolute;left:40px;top:40px}</style></head><body>
+<!-- Changes by itself once a second, with no input: the view must still get new pictures. -->
+<div id="t">0</div>
+<script>var n = 0; setInterval(function () { document.getElementById("t").textContent = ++n; }, 1000);</script>
+</body></html>

@@ -1,0 +1,44 @@
+{
+  "name": "agenttrail",
+  "version": "0.4.1",
+  "description": "Local observability for AI coding agents: a live project map from PLAN.md, file activity and local Claude Code and Codex logs, with optional Claude Code hooks.",
+  "type": "module",
+  "bin": {
+    "agenttrail": "bin/agenttrail.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "files": [
+    "bin",
+    "public",
+    "docs/demo.gif"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sodiumsun/agenttrail.git"
+  },
+  "homepage": "https://github.com/sodiumsun/agenttrail#readme",
+  "keywords": [
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "openai-codex",
+    "coding-agents",
+    "ai-coding-agents",
+    "agent-observability",
+    "agent-monitoring",
+    "coding-agent-monitoring",
+    "live-map",
+    "live-dashboard",
+    "local-first",
+    "progress-tracking",
+    "file-watcher",
+    "plan",
+    "monitor"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "layout": "main-flat",
+  "workspace.panels": ["files", "changes"],
+  "frame.welcomed": "finished"
+}

@@ -1,0 +1,7 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>spin</title>
+<style>html,body{margin:0;background:#fff}#box{position:absolute;top:100px;left:0;width:80px;height:80px;background:#c33}</style></head><body>
+<!-- Never still: the box moves on every animation frame. -->
+<div id="box"></div>
+<script>var x=0;(function step(){x=(x+4)%600;document.getElementById('box').style.left=x+'px';requestAnimationFrame(step);})();</script>
+</body></html>

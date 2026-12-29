@@ -1,0 +1,237 @@
+{
+ "agent.focus": [
+  "terminal"
+ ],
+ "agent.next": [],
+ "agent.prev": [],
+ "agent.select": [
+  "index"
+ ],
+ "app.check_updates": [],
+ "app.feedback": [
+  "message",
+  "from"
+ ],
+ "app.help": [],
+ "app.hide": [],
+ "app.hide_others": [],
+ "app.palette": [],
+ "app.quit": [],
+ "app.reset": [],
+ "app.restart": [],
+ "app.settings": [
+  "section"
+ ],
+ "app.show_all": [],
+ "app.theme": [
+  "name"
+ ],
+ "app.update": [],
+ "app.update_core": [],
+ "app.welcome": [],
+ "app.whats_new": [],
+ "app.zoom_in": [],
+ "app.zoom_out": [],
+ "app.zoom_reset": [],
+ "layout.clone": [
+  "name",
+  "as"
+ ],
+ "layout.hide": [
+  "id"
+ ],
+ "layout.reset": [
+  "name"
+ ],
+ "layout.resize": [
+  "id",
+  "px",
+  "weight"
+ ],
+ "layout.select": [
+  "stack",
+  "child"
+ ],
+ "layout.set": [
+  "layout"
+ ],
+ "layout.show": [
+  "id"
+ ],
+ "layout.switch": [
+  "name"
+ ],
+ "layout.toggle": [
+  "id"
+ ],
+ "mod.clone": [
+  "name",
+  "as"
+ ],
+ "mod.open": [
+  "name"
+ ],
+ "overlay.close": [
+  "id"
+ ],
+ "pane.close": [
+  "pane"
+ ],
+ "pane.focus": [
+  "pane",
+  "terminal"
+ ],
+ "pane.go": [
+  "direction"
+ ],
+ "pane.rename": [
+  "pane",
+  "name"
+ ],
+ "pane.resize": [
+  "direction",
+  "pane",
+  "px"
+ ],
+ "pane.split": [
+  "direction",
+  "pane",
+  "argv",
+  "mod",
+  "props"
+ ],
+ "pane.swap": [
+  "direction",
+  "pane",
+  "target"
+ ],
+ "pane.zoom": [
+  "pane"
+ ],
+ "space.close": [
+  "id",
+  "confirmed"
+ ],
+ "space.move": [
+  "id",
+  "index"
+ ],
+ "space.new": [
+  "name",
+  "folder",
+  "tab",
+  "argv",
+  "task",
+  "machine",
+  "focus"
+ ],
+ "space.next": [],
+ "space.prev": [],
+ "space.rename": [
+  "id",
+  "name"
+ ],
+ "space.select": [
+  "index",
+  "id"
+ ],
+ "tab.close": [
+  "id",
+  "confirmed"
+ ],
+ "tab.move": [
+  "id",
+  "index",
+  "by"
+ ],
+ "tab.new": [
+  "name",
+  "space",
+  "folder",
+  "argv",
+  "task",
+  "mod",
+  "props",
+  "focus"
+ ],
+ "tab.next": [],
+ "tab.prev": [],
+ "tab.rename": [
+  "id",
+  "name"
+ ],
+ "tab.select": [
+  "index",
+  "id"
+ ],
+ "tab.settle": [
+  "id"
+ ],
+ "tab.unsettle": [
+  "id"
+ ],
+ "terminal.adjust_selection": [
+  "terminal",
+  "direction"
+ ],
+ "terminal.clear_selection": [
+  "terminal"
+ ],
+ "terminal.copy": [],
+ "terminal.keep": [
+  "terminal",
+  "place"
+ ],
+ "terminal.kill": [
+  "terminal"
+ ],
+ "terminal.open": [
+  "argv",
+  "folder",
+  "place",
+  "name"
+ ],
+ "terminal.park": [
+  "terminal"
+ ],
+ "terminal.paste": [],
+ "terminal.paste_image": [],
+ "terminal.peek": [
+  "terminal"
+ ],
+ "terminal.pin": [
+  "terminal",
+  "pinned"
+ ],
+ "terminal.right_click": [
+  "to",
+  "terminal"
+ ],
+ "terminal.scroll": [
+  "lines",
+  "pages",
+  "to",
+  "terminal"
+ ],
+ "terminal.search": [],
+ "terminal.select": [
+  "terminal",
+  "at",
+  "to",
+  "mode"
+ ],
+ "terminal.select_all": [
+  "terminal"
+ ],
+ "terminal.send_key": [
+  "keys",
+  "terminal"
+ ],
+ "terminal.show": [
+  "terminal",
+  "pane"
+ ],
+ "window.close": [],
+ "window.maximize": [],
+ "window.minimize": []
+}

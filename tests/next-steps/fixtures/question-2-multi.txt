@@ -1,0 +1,120 @@
+
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Haiku 5.5 · Claude Ultra
+ ▝▝   ▝▝   /tmp/claude-1000/-home-user-Projects-arp-herdr/00000000-0000-4000-8000-000000000001/scratchpad/hidden-test
+
+
+❯ Call AskUserQuestion once with TWO questions: (1) header 'Size', 'Which size?', options Small (fits), Large (roomy), single select; (2) header 'Extras', 'Which extras?', options Cheese (melted),
+  Bacon (crisp), Onion (raw), multiSelect true. Then report the answers in one line.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+Planning: /home/user/.claude/plans/call-askuserquestion-once-with-delegated-lovelace-of-00000000-0000-4000-8000-000000000002.md
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+←  ☒ Size  ☐ Extras  ✔ Submit  →
+
+Which extras?
+
+❯ 1. [ ] Cheese
+         melted
+  2. [ ] Bacon
+         crisp
+  3. [ ] Onion
+         raw
+  4. [ ] Type something
+     Submit
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  5. Chat about this
+
+Enter to select · Tab/Arrow keys to navigate · Esc to cancel

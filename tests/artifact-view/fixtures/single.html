@@ -1,0 +1,8 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>single</title>
+<style>html,body{margin:0;height:3000px;font:16px sans-serif;background:#fff}
+#b{position:absolute;left:100px;top:40px;width:200px;height:60px;font-size:18px}</style></head><body>
+<!-- One click changes what is on screen once (the button's own words), and nothing else moves. -->
+<button id="b" onclick="this.textContent='pressed '+(++n);document.title='pressed:'+n">Press</button>
+<script>var n=0;</script>
+</body></html>

@@ -1,0 +1,14 @@
+#!/bin/sh
+# The blueprint an agent declares for the Build tab.
+# Finds this repository from the script's own path (also through the link in ~/.local/bin).
+self=$0
+while [ -L "$self" ]; do
+  d=$(cd "$(dirname "$self")" && pwd); l=$(readlink "$self")
+  case $l in /*) self=$l ;; *) self=$d/$l ;; esac
+done
+REPO=$(cd "$(dirname "$self")/../.." && pwd)
+# Herdr starts jobs with a short PATH: add the usual places (a PATH that has them keeps its own).
+PATH="${PATH:-/usr/bin:/bin}:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin"
+export PATH
+export HERDR_APP_HOME="${HERDR_APP_HOME:-$REPO/home}"
+exec node "$REPO/home/mods/story/bin/herdr-story.mjs" "$@"
