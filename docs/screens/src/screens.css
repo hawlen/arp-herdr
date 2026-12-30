@@ -1,13 +1,17 @@
-/* Shared look of the illustrations. Panel colours: the Red Honey scheme (support/bin/herdr-agent-colors) passed
-   through paletteFor in home/mods/next-steps/logic.js. Sizes follow the panel code. App chrome colours are by eye. */
+/* Shared look of the illustrations: a neutral black theme with one warm accent. It is not one of the setup's
+   agent colour schemes. Sizes follow the panel code in home/mods/next-steps. All colours are the variables below. */
 :root {
-  --bg: #150409; --fg: #f3c07c; --surface: #210e0f; --raised: #2d1916; --hover: #36201a; --selected: #391a15;
-  --border: #3b241d; --input: #583c2c; --muted: #c89b66; --dim: #ba815a; --accent: #e98954; --solid: #e8834f;
-  --done: #f6cd8f; --blocked: #f28577; --amber: #d8be87;
-  --chrome: #101114; --chrome-raised: #1d1e22; --chrome-bar: #2b2c30; --chrome-fg: #e6e7e9; --chrome-dim: #8d9097;
+  --bg: #0a0a0b; --panel: #111113; --surface: #17171a; --raised: #222226; --hover: #26262b; --selected: #202024;
+  --border: #2a2a2e; --input: #3a3a40; --fg: #e6e6e6; --muted: #a8a8ad; --dim: #85858c;
+  --accent: #e8834f; --solid: #e8834f; --done: #e6e6e6; --blocked: #f0766e; --amber: #e8834f;
+  --track: rgba(230,230,230,.16); --done-rail: rgba(230,230,230,.35); --ring: rgba(232,131,79,.28);
+  --accent-tint: rgba(232,131,79,.14); --blocked-tint: rgba(240,118,110,.14);
+  --chrome: #0e0e10; --side: #111113; --chrome-raised: #17171a; --chrome-bar: #222226; --chrome-line: #2a2a2e;
+  --chrome-fg: #e6e6e6; --chrome-dim: #a8a8ad; --queue-dot: #8fb0d8; --ok: #98c379;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--chrome); overflow: hidden; }
+html:has(.solo), html:has(.solo) body { background: var(--panel); }
 body { font: 12.5px/18px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--fg); }
 .mono { font-family: ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
 .row { display: flex; align-items: center; gap: 8px; }
@@ -18,7 +22,7 @@ body { font: 12.5px/18px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetic
 
 /* a panel on its own: 420 wide, drawn large */
 .solo { zoom: 1.90476; width: 420px; }
-.panel { background: var(--bg); display: flex; flex-direction: column; }
+.panel { background: var(--panel); display: flex; flex-direction: column; }
 .tabs { height: 36px; flex: none; display: flex; align-items: center; gap: 2px; padding: 0 8px; border-bottom: 1px solid var(--border); font-size: 12px; }
 .tab { height: 24px; padding: 0 7px; display: flex; align-items: center; gap: 4px; border-radius: 6px; color: var(--muted); }
 .tab.on { background: var(--selected); color: var(--fg); font-weight: 600; }
@@ -33,7 +37,7 @@ body { font: 12.5px/18px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetic
 .head .kind { font-size: 10.5px; font-weight: 600; }
 .head .age { font-size: 11px; color: var(--dim); }
 .dot { width: 8px; height: 8px; border-radius: 4px; flex: none; }
-.spin { width: 12px; height: 12px; border-radius: 6px; flex: none; border: 2px solid rgba(233,137,84,.28); border-top-color: var(--accent); border-right-color: var(--accent); }
+.spin { width: 12px; height: 12px; border-radius: 6px; flex: none; border: 2px solid var(--ring); border-top-color: var(--accent); border-right-color: var(--accent); }
 .prompt { padding: 5px 9px; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; font-size: 11.5px; line-height: 16px; }
 .prompt small { display: block; font-size: 10px; color: var(--dim); }
 .points { display: flex; flex-direction: column; gap: 5px; }
@@ -45,7 +49,7 @@ body { font: 12.5px/18px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetic
 .card .mark { width: 20px; height: 20px; flex: none; border-radius: 6px; background: var(--raised); color: var(--muted); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 .card b { font-weight: 600; line-height: 20px; display: block; flex: 1; }
 .card p { font-size: 11.5px; line-height: 16px; color: var(--muted); margin-top: 2px; }
-.rec { height: 15px; margin-top: 2px; padding: 0 5px; border-radius: 4px; background: rgba(233,137,84,.14); color: var(--accent); font-size: 9.5px; font-weight: 600; line-height: 15px; }
+.rec { height: 15px; margin-top: 2px; padding: 0 5px; border-radius: 4px; background: var(--accent-tint); color: var(--accent); font-size: 9.5px; font-weight: 600; line-height: 15px; }
 .reply { display: flex; gap: 8px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 8px; }
 .reply i { font-style: normal; font-size: 11px; color: var(--dim); }
 .box { flex: 1; min-height: 30px; padding: 5px 9px; border: 1px solid var(--input); border-radius: 8px; color: var(--dim); background: var(--bg); }
@@ -70,10 +74,10 @@ body { font: 12.5px/18px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetic
 .name { font-weight: 600; }
 .count { font-size: 10.5px; color: var(--muted); }
 .tag { height: 17px; padding: 0 5px; border-radius: 4px; font-size: 10px; line-height: 17px; flex: none; }
-.tag.amber { background: rgba(216,190,135,.14); color: var(--amber); }
-.tag.red { background: rgba(242,133,119,.14); color: var(--blocked); }
+.tag.amber { background: var(--accent-tint); color: var(--amber); }
+.tag.red { background: var(--blocked-tint); color: var(--blocked); }
 .segs { display: flex; gap: 2px; }
-.segs i { flex: 1; height: 5px; border-radius: 2px; background: rgba(243,192,124,.18); }
+.segs i { flex: 1; height: 5px; border-radius: 2px; background: var(--track); }
 .segs i.done { background: var(--done); } .segs i.work { background: var(--accent); } .segs i.stuck { background: var(--blocked); }
 .now { display: flex; gap: 7px; font-size: 12px; line-height: 17px; }
 .now em { font-style: normal; font-size: 10px; font-weight: 600; color: var(--accent); }
@@ -85,7 +89,7 @@ body { font: 12.5px/18px system-ui, -apple-system, "Segoe UI", Roboto, "Helvetic
 .step { display: flex; gap: 9px; }
 .step .rail { width: 16px; flex: none; display: flex; flex-direction: column; align-items: center; padding-top: 3px; }
 .step .rail u { width: 2px; flex: 1; margin-top: 2px; background: var(--border); border-radius: 1px; }
-.step .rail u.done { background: rgba(246,205,143,.4); }
+.step .rail u.done { background: var(--done-rail); }
 .step .t { flex: 1; padding-bottom: 8px; line-height: 19px; }
 .step .t p { font-size: 12px; line-height: 17px; color: var(--muted); }
 .step .t.todo { color: var(--muted); }

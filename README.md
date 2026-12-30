@@ -8,7 +8,7 @@ Expect a rough edge or two.
 
 ## What it looks like
 
-These are **illustrations with sample data**, not screenshots. They were drawn to look like the app; small details differ.
+These are **illustrations with sample data**, not screenshots. They were drawn to look like the app, in a plain black look; colours and small details differ.
 
 ![The whole window: spaces and agent queue on the left, an agent's terminal, the Next steps panel on the right](docs/screens/overview.png)
 
