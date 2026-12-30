@@ -6,6 +6,107 @@ Clone it, run `install.sh`, and Herdr opens with these panels, keys and layout.
 It was built and used on Linux (NixOS). Nobody has yet tried it on a clean machine or on macOS.
 Expect a rough edge or two.
 
+## What it looks like
+
+These are **illustrations with sample data**, not screenshots. They were drawn to look like the app; small details differ.
+
+![The whole window: spaces and agent queue on the left, an agent's terminal, the Next steps panel on the right](docs/screens/overview.png)
+
+The whole window: your spaces and the agents that wait, the terminal you are in, and the Next steps panel.
+
+![The Next steps panel showing a question with three numbered choice cards](docs/screens/next-question.png)
+
+A session that asks a question: your last prompts, where things stand, and one card per choice.
+
+![The Next steps panel showing two paragraphs and a Go button](docs/screens/next-go.png)
+
+A session that waits for your go: one button answers it, and the others that wait are listed below.
+
+![The Progress tab with a card per session and its plan as bars and steps](docs/screens/progress.png)
+
+The Progress tab: what each session is doing, how far its plan is, and a button where it stopped.
+
+![The list of stopped sessions, each with Resume and Hide](docs/screens/stopped.png)
+
+Sessions that ended in a terminal that is still open can be resumed with one click.
+
+To draw the pictures again: `docs/screens/render.sh` (needs Chrome or Chromium).
+
+## How it works
+
+### The pieces
+
+- **The Herdr app** (`herdr-app`) is the window. It shows spaces, tabs, terminals and panels.
+- **herdr-core** (`hc`) runs the terminals and agents. Herdr's notes (`home/AGENTS.md`) say they keep running when the window closes.
+- **The `home` folder** of this repository holds the mods (panels), layouts, keys and themes.
+- **Claude Code hooks**, added by `install.sh`, report what each session is doing.
+
+### The loop
+
+    you start Claude Code in a Herdr terminal
+                    |
+                    v
+    hooks and `herdr-next` write small JSON files, one set per terminal   (home/data/)
+                    |
+                    v
+    the Next steps panel reads them and shows cards
+                    |
+                    v
+    you click a choice, a reply, Go or Resume
+                    |
+                    v
+    the panel types it into that terminal (with `hc`), and the session carries on
+
+1. You start an agent in a terminal. A hook tells the new session about the `herdr-next` command.
+2. While it works, hooks note what it is doing now and keep your last prompts.
+3. It reports its plan with `herdr-next plan`: steps that are done, in work, planned or stuck.
+4. It ends its turn with `herdr-next <kind> "<one sentence>"` and a short brief: points, questions with choices,
+   replies you could send, and commands you must run yourself.
+5. These records are JSON files in `home/data/next-steps/`, named after the terminal. A status for the queue
+   goes to `home/data/agent-status/`. `home/data/` is not committed.
+6. The panel reads the files when they change. If a session wrote no brief, the panel makes a guess from its
+   last message. If a permission prompt or a question is on the screen, the cards are read from the screen.
+7. A click (or what you type in the panel's box) sends the answer to that terminal. A card for an on-screen prompt presses that row's number, after
+   checking that the row is still there.
+8. Your answer starts a new turn, and the loop goes round again.
+
+### The panel's tabs
+
+**Next** (called "Next steps" when the panel is wide enough) is about the session you are looking at: your last
+three prompts, where things stand, and what it asks. Under it are short cards for the other sessions that wait,
+and the sessions that stopped. **Resume** types `claude --resume <id>` into that terminal. When Claude is up,
+the panel also tells it to check where it stopped and carry on. When everything is completed, this tab can show
+up to four ideas for what to start next (this calls Claude by itself; see below).
+
+**Progress** has one card per session that is at work or stopped on the way, with its plan as bars and steps.
+Small buttons answer it from there: a choice, "Recommended: ... Yes", Go, or Resume. **Complete** moves a
+whole card, or one part of its plan, to Completed.
+
+**Later** holds finished work that asks you to look at it, and whatever you put aside with **Do later**. A card
+comes back to Progress when its session works again. If its terminal was closed, the card has **Restart**,
+which opens a new tab and resumes the session.
+
+**Completed** holds finished work that needs nothing from you, listed by day. It stays there also after the
+terminal is closed.
+
+### The view bar
+
+The bar under the tabs switches what the middle of the window shows. Agent and Plan need a tab with an agent
+(Agent also appears as the way back from another view).
+
+- **Agent**: the agent's terminal.
+- **Build**: a 3D house that goes up while the agent writes code, and a village for each project.
+- **Plan**: the plan the agent sent for your review, where you comment and decide. It needs the plan review
+  server's packages.
+- **Document**: write-ups the agents saved with `herdr-doc`; export to .odt or .pdf.
+- **Artifact**: the artifacts your agents published, read from Claude Code's transcripts.
+
+### What was not checked
+
+This text was written from the code. It was not tried on a fresh install. In particular these rest on the
+code's own comments or Herdr's notes, not on a run: that terminals survive closing the window, and how the
+Build, Plan, Document and Artifact views behave on screen.
+
 ## What you get
 
 | Part | From | Where |
