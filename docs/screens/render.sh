@@ -17,3 +17,15 @@ shot next-question 1745
 shot next-go 1296
 shot progress 1406
 shot stopped 862
+shot later-completed 527
+shot command-card 452
+shot options 1097
+shot plan 503
+shot document 500
+shot artifact 589
+shot board 325
+shot build 468
+shot sidebar 913
+shot usage 642
+shot prompt-jump 494
+shot small-helpers 331

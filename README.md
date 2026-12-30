@@ -10,25 +10,78 @@ Expect a rough edge or two.
 
 These are **illustrations with sample data**, not screenshots. They were drawn to look like the app, in a plain black look; colours and small details differ.
 
-![The whole window: spaces and agent queue on the left, an agent's terminal, the Next steps panel on the right](docs/screens/overview.png)
+### The window and the Next steps panel
+
+![The whole window](docs/screens/overview.png)
 
 The whole window: your spaces and the agents that wait, the terminal you are in, and the Next steps panel.
 
-![The Next steps panel showing a question with three numbered choice cards](docs/screens/next-question.png)
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/screens/next-question.png" alt="A question with numbered choice cards"><br>A session that asks a question: your last prompts, where things stand, and one card per choice.</td>
+<td width="50%" valign="top"><img src="docs/screens/next-go.png" alt="Two paragraphs and a Go button"><br>A session that waits for your go: one button answers it, and the others that wait are listed below.</td>
+</tr>
+</table>
 
-A session that asks a question: your last prompts, where things stand, and one card per choice.
+![A command card before and after it ran](docs/screens/command-card.png)
 
-![The Next steps panel showing two paragraphs and a Go button](docs/screens/next-go.png)
+A command only you can run gets its own card; the panel tells the agent when it has run.
 
-A session that waits for your go: one button answers it, and the others that wait are listed below.
+![A prompt card and the terminal scrolled to it](docs/screens/prompt-jump.png)
 
-![The Progress tab with a card per session and its plan as bars and steps](docs/screens/progress.png)
+A click on one of your last prompts scrolls the terminal back to it.
 
-The Progress tab: what each session is doing, how far its plan is, and a button where it stopped.
+### Following and finishing work
 
-![The list of stopped sessions, each with Resume and Hide](docs/screens/stopped.png)
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/screens/progress.png" alt="Progress tab"><br>The Progress tab: what each session is doing, how far its plan is, and a button where it stopped.</td>
+<td width="50%" valign="top"><img src="docs/screens/stopped.png" alt="Stopped sessions with Resume and Hide"><br>Sessions that ended in a terminal that is still open can be resumed with one click.</td>
+</tr>
+</table>
 
-Sessions that ended in a terminal that is still open can be resumed with one click.
+![The Later and Completed tabs](docs/screens/later-completed.png)
+
+Later keeps what you put aside; Completed lists finished work by day.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/screens/options.png" alt="Four ideas for what to start next"><br>When everything is completed, up to four ideas for what to start next.</td>
+<td width="50%" valign="top"><img src="docs/screens/sidebar.png" alt="Spaces, agents queue, dock and projects list"><br>The left side: spaces with waiting counts, the agents queue, the dock and the projects list.</td>
+</tr>
+</table>
+
+### Plans, documents and artifacts
+
+![The Plan view](docs/screens/plan.png)
+
+The Plan view: read the plan, comment on it, then approve it or ask for changes.
+
+![The Document view](docs/screens/document.png)
+
+Write-ups the agents saved, with export to .odt and .pdf.
+
+![The Artifact view and an opened page](docs/screens/artifact.png)
+
+Artifacts your agents published; a local page can open as a tab in Herdr.
+
+### Overviews
+
+![The Board](docs/screens/board.png)
+
+The Board: every agent in a lane for its state.
+
+![A village of houses at different stages](docs/screens/build.png)
+
+The Build view, as a simplified drawing made from the mod's own house pictures: planned, in work and finished.
+
+![Usage limits](docs/screens/usage.png)
+
+How much of your usage limits is left, from the status bar.
+
+![Right-click menu, pasted images, Go to present](docs/screens/small-helpers.png)
+
+Small helpers: the right-click menu, thumbnails of pasted images, and a way back to the end of a terminal.
 
 To draw the pictures again: `docs/screens/render.sh` (needs Chrome or Chromium).
 
@@ -101,11 +154,29 @@ The bar under the tabs switches what the middle of the window shows. Agent and P
 - **Document**: write-ups the agents saved with `herdr-doc`; export to .odt or .pdf.
 - **Artifact**: the artifacts your agents published, read from Claude Code's transcripts.
 
+### Other parts
+
+- A command in a brief gets **Run in new terminal** and **Copy**. When all commands of a card ran without
+  an error, or one failed, the panel tells the agent; **Done** is there for commands you ran yourself.
+- A click on a prompt card finds that prompt in the terminal's history and scrolls to it. If it is no
+  longer there, the card opens with the whole text.
+- **Board** shows the agents in the lanes Working, Needs you, Done and Idle. A click on a card goes to it.
+- **Projects** lists your project folders by category. A project without a space can be opened as one.
+- **Usage** in the status bar shows the agent in front and how much of its limit is used. A click opens
+  the 5-hour and weekly limits.
+- **Ctrl+V** with an image adds a thumbnail for that terminal. **Go to present** shows while a terminal is
+  scrolled up. Right-click in a terminal offers Copy, Paste and Select all, then the pane actions.
+
 ### What was not checked
 
 This text was written from the code. It was not tried on a fresh install. In particular these rest on the
 code's own comments or Herdr's notes, not on a run: that terminals survive closing the window, and how the
 Build, Plan, Document and Artifact views behave on screen.
+
+The same goes for the command card, the jump to a prompt, the ideas for what to start next, the Board, the
+projects list, the agents queue, the usage popup, the right-click menu, the pasted-image thumbnails and
+"Go to present". The pictures of these follow the code, not a running window. The Plan view also needs the
+plan review server, and the usage numbers need Claude Code or OpenCode to report them.
 
 ## What you get
 
